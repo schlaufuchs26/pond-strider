@@ -1,76 +1,39 @@
-# 🦊 frontend-template
+# Pond Strider 🦟
 
-[![coverage](https://raw.githubusercontent.com/schlaufuchs26/frontend-template/badge/coverage.svg)](https://github.com/schlaufuchs26/frontend-template/actions/workflows/test.yml?query=branch%3Amain)
+A water-strider arcade game built with Bun + TypeScript + React.
 
-Minimal [Bun](https://bun.sh) + TypeScript + React starter for static web projects. Ships to GitHub Pages, devs locally with HMR.
+Skate across the pond surface as a water strider. Catch mayflies for points,
+but watch out: soap bubbles drift down from the sky and burn permanent holes
+into the surface tension. Fall into a hole and you lose a life.
 
-## Quick Start
+- **Move:** WASD / arrow keys
+- **Mayfly:** +10 points
+- **Bubbles:** they pop on contact and leave holes behind
+- **Levels:** every 20 seconds the bubble rain ramps up
+
+Play it live: <https://schlaufuchs26.github.io/pond-strider/>
+
+## Development
 
 ```bash
-curl -fsSL https://bun.sh/install | bash  # if you haven't already
-
-git clone https://github.com/schlaufuchs26/frontend-template.git
-cd frontend-template
 bun install
-bun dev
+bun index.html        # dev server with HMR
+bun run build         # static build into dist/
+bun run checks        # format + typecheck + lint + knip + tests
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+## Architecture
 
-## Structure
+- `frontend.tsx`; React shell: canvas mount, HUD, keyboard input, menus
+- `game/engine.ts`; pure game logic (movement, spawning, collisions, scoring)
+- `game/render.ts`; canvas rendering (pond, strider, bubbles, holes, mayflies)
+- `game/types.ts`; shared types and tuning constants
 
-```
-index.html          — entry point for dev server and production build
-frontend.tsx         — React app (TSX)
-package.json        — React 19 + dev tooling
-tsconfig.json       — strict TS, ESNext
-bunfig.toml         — test preload + coverage thresholds
-biome.json          — formatter + linter config
-knip.json           — dead code detection
-.githooks/          — pre-commit hook (runs bun run checks)
-.github/workflows/  — CI: test, lint, typecheck, deploy, dead code
-scripts/            — coverage report + badge generators
-tests/              — Happy DOM + Testing Library setup, component tests
-```
+The engine is fully unit-tested (see `tests/engine.test.ts`); rendering and the
+DOM shell are excluded from coverage by design.
 
-## Scripts
+## CI
 
-| Command | What it does |
-|---|---|
-| `bun dev` | Dev server with HMR on :3000 |
-| `bun run build` | Bundle index.html → dist/ |
-| `bun test` | Run tests |
-| `bun run test:coverage` | Text coverage report |
-| `bun run test:ci` | Generate coverage/lcov.info for CI |
-| `bun run checks` | Format + typecheck + lint + dead code + tests |
-
-## Deploy
-
-Push to `main` and GitHub Actions deploys to Pages automatically:
-
-- **Build:** `bun install && bun run build`
-- **Deploy:** `dist/` → `https://schlaufuchs26.github.io/frontend-template/`
-
-Manual trigger: Actions → Deploy to GitHub Pages → Run workflow.
-
-## Testing
-
-Bun's built-in test runner + Happy DOM + Testing Library. Pre-configured in `bunfig.toml`. Tests auto-discover: `*.test.{ts,tsx}`, `*.spec.{ts,tsx}`.
-
-```bash
-bun test                   # run all tests
-bun run test:coverage      # text coverage report
-bun run test:ci            # generate coverage/lcov.info
-bun test --watch           # watch mode
-```
-
-### Coverage
-
-Thresholds enforced at 80% lines/functions/statements. On every push to `main`, the workflow generates a badge and force-pushes it to the `badge` branch — a single orphan commit, no history clutter. PRs get a sticky comment with per-file coverage.
-
-## Philosophy
-
-- **Zero-config dev server.** `bun index.html` gives you HMR, TSX transpilation, SPA routing, and bundling with no setup.
-- **No framework lock-in.** Just React. Swap to Vue, Svelte, or vanilla — change `frontend.tsx` and go.
-- **HTML-first.** Same `index.html` is the dev entry point and the build entry point. No dual files, no glue code.
-- **Grows with you.** Start here, add Tailwind, shadcn, whatever. No scaffolding to undo.
+The usual four quality gates run on every push (typecheck, lint, dead code,
+tests with 80% coverage threshold) plus a GitHub Pages deploy workflow. The
+coverage badge is self-updating on the `badge` orphan branch.

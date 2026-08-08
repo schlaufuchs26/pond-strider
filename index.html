@@ -3,28 +3,152 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bun + TS Template</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦊</text></svg>">
+  <title>Pond Strider 🦟</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦟</text></svg>">
   <style>
     :root {
-      --bg: #0d0d0d;
-      --surface: #1a1a1a;
-      --text: #e0e0e0;
-      --muted: #888;
-      --accent: #f0a040;
+      --ink: #e8f4f8;
+      --muted: #9fc4d4;
+      --accent: #ffd27a;
+      --card-bg: rgba(10, 32, 46, 0.94);
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
-      background: var(--bg);
-      color: var(--text);
+      background: radial-gradient(1200px 700px at 50% 30%, #12313f 0%, #0a1c26 60%, #07151d 100%);
+      color: var(--ink);
       font-family: system-ui, -apple-system, sans-serif;
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 16px;
     }
-    #root {
+    .game-shell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .stage {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .pond-canvas {
+      display: block;
+      width: 960px;
+      height: 600px;
+    }
+    .hud {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 18px;
+      font-size: 15px;
+      color: var(--ink);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+      user-select: none;
+    }
+    .hud-group {
+      display: flex;
+      gap: 18px;
+    }
+    .hud-item strong {
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .lives-dots {
+      display: inline-flex;
+      gap: 5px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+    .dot.on {
+      background: var(--accent);
+      border-color: #ffedb8;
+      box-shadow: 0 0 8px rgba(255, 210, 122, 0.8);
+    }
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(4, 16, 24, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 16px;
+      padding: 30px 38px;
+      max-width: 430px;
       text-align: center;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+    }
+    .card h1 {
+      font-size: 2.1rem;
+      letter-spacing: 1px;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .card h2 {
+      font-size: 1.6rem;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .tagline {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+    .howto {
+      text-align: left;
+      color: var(--muted);
+      font-size: 0.9rem;
+      list-style: none;
+      margin: 0 auto 20px;
+      max-width: 300px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .howto li::before {
+      content: "🦟 ";
+    }
+    .primary {
+      background: var(--accent);
+      color: #17303d;
+      border: none;
+      padding: 12px 42px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.12s;
+      box-shadow: 0 4px 16px rgba(255, 210, 122, 0.35);
+    }
+    .primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(255, 210, 122, 0.5);
+    }
+    .footnote {
+      color: var(--muted);
+      font-size: 0.8rem;
+      opacity: 0.8;
     }
   </style>
 </head>

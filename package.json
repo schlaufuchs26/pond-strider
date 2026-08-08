@@ -1,7 +1,7 @@
 {
-  "name": "frontend-template",
+  "name": "pond-strider",
   "version": "0.1.0",
-  "description": "Minimal Bun + TypeScript + React template for web projects",
+  "description": "Pond Strider - a water-strider arcade game: skate the surface, catch mayflies, dodge soap bubbles",
   "type": "module",
   "scripts": {
     "dev": "bun index.html",
